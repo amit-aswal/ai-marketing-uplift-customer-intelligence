@@ -1,0 +1,41 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment
+.env
+
+# Large data files
+data/raw/*
+data/interim/*
+data/processed/*
+
+# Keep empty data folders
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# Allow small sample data for GitHub
+!data/samples/
+!data/samples/.gitkeep
+data/samples/*.parquet
+
+# Reports
+reports/*.pdf
+reports/*.xlsx
+reports/*.html
+
+# Power BI
+*.pbix
+
+# Jupyter
+.ipynb_checkpoints/
+
+# System
+.DS_Store
+Thumbs.db
+
+# Streamlit secrets
+.streamlit/secrets.toml

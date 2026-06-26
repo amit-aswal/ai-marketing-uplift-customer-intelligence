@@ -1,0 +1,17 @@
+﻿pandas
+numpy
+duckdb
+pyarrow
+requests
+python-dotenv
+pyyaml
+datasets
+huggingface_hub
+scikit-learn
+scipy
+statsmodels
+matplotlib
+plotly
+streamlit
+tqdm
+rapidfuzz
