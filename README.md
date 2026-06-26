@@ -72,8 +72,8 @@ It will be used separately for sentiment analysis, review intelligence, customer
 | Phase 1 | Completed | Environment setup and project structure |
 | Phase 2 | Completed | Criteo dataset audit and balanced sample validation |
 | Phase 3 | Completed | ETL and clean analytical layer using Parquet and DuckDB |
-| Phase 4 | Next | SQL EDA and campaign KPI analysis |
-| Phase 5 | Upcoming | A/B testing and statistical validation |
+| Phase 4 | Completed | SQL EDA and campaign KPI analysis |
+| Phase 5 | Next | A/B testing and statistical validation |
 | Phase 6 | Upcoming | Machine learning conversion prediction |
 | Phase 7 | Upcoming | Uplift modeling and targeting recommendation |
 | Phase 8 | Upcoming | Power BI and Streamlit dashboard |
@@ -81,8 +81,15 @@ It will be used separately for sentiment analysis, review intelligence, customer
 
 ## Current Status
 
-Phase 3 is complete.
+Phase 4 is complete.
 
-A clean analytical layer has been created using a natural random sample from the Criteo Uplift Dataset.
+A SQL-based campaign KPI layer has been created using DuckDB.
 
-The processed dataset is stored locally as Parquet and DuckDB. Small sample files and documentation are available in GitHub.
+Key EDA results from the current analytical sample:
+
+| Metric | Control Rate | Treatment Rate | Absolute Lift | Relative Lift |
+|---|---:|---:|---:|---:|
+| Conversion | 0.001954 | 0.003126 | 0.001172 | 59.9528% |
+| Visit | 0.036798 | 0.048996 | 0.012198 | 33.1483% |
+
+These are EDA results only. Statistical validation will be performed in Phase 5.

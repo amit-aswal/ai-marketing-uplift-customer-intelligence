@@ -1,0 +1,9 @@
+column_name,value,row_count,row_share_percent
+conversion,0,495498,99.705
+conversion,1,1466,0.295
+exposure,0,481621,96.9127
+exposure,1,15343,3.0873
+treatment,0,74705,15.0323
+treatment,1,422259,84.9677
+visit,0,473526,95.2838
+visit,1,23438,4.7162
