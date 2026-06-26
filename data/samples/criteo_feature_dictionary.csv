@@ -1,0 +1,17 @@
+feature_name,feature_type,feature_description,business_use
+f0,anonymized_numeric_feature,Anonymized user/context feature 0 used as a modeling input.,"Used as model input for conversion prediction, user segmentation, and uplift modeling."
+f1,anonymized_numeric_feature,Anonymized user/context feature 1 used as a modeling input.,"Used as model input for conversion prediction, user segmentation, and uplift modeling."
+f2,anonymized_numeric_feature,Anonymized user/context feature 2 used as a modeling input.,"Used as model input for conversion prediction, user segmentation, and uplift modeling."
+f3,anonymized_numeric_feature,Anonymized user/context feature 3 used as a modeling input.,"Used as model input for conversion prediction, user segmentation, and uplift modeling."
+f4,anonymized_numeric_feature,Anonymized user/context feature 4 used as a modeling input.,"Used as model input for conversion prediction, user segmentation, and uplift modeling."
+f5,anonymized_numeric_feature,Anonymized user/context feature 5 used as a modeling input.,"Used as model input for conversion prediction, user segmentation, and uplift modeling."
+f6,anonymized_numeric_feature,Anonymized user/context feature 6 used as a modeling input.,"Used as model input for conversion prediction, user segmentation, and uplift modeling."
+f7,anonymized_numeric_feature,Anonymized user/context feature 7 used as a modeling input.,"Used as model input for conversion prediction, user segmentation, and uplift modeling."
+f8,anonymized_numeric_feature,Anonymized user/context feature 8 used as a modeling input.,"Used as model input for conversion prediction, user segmentation, and uplift modeling."
+f9,anonymized_numeric_feature,Anonymized user/context feature 9 used as a modeling input.,"Used as model input for conversion prediction, user segmentation, and uplift modeling."
+f10,anonymized_numeric_feature,Anonymized user/context feature 10 used as a modeling input.,"Used as model input for conversion prediction, user segmentation, and uplift modeling."
+f11,anonymized_numeric_feature,Anonymized user/context feature 11 used as a modeling input.,"Used as model input for conversion prediction, user segmentation, and uplift modeling."
+treatment,experiment_group_indicator,"Campaign assignment indicator. 1 means treatment group, 0 means control group.",Used to split users into treatment and control groups for A/B testing.
+conversion,binary_outcome,"Primary business outcome. 1 means the user converted, 0 means no conversion.",Primary outcome for measuring campaign effectiveness.
+visit,binary_outcome,"Secondary engagement outcome. 1 means the user visited, 0 means no visit.",Secondary outcome for measuring campaign-driven engagement.
+exposure,ad_exposure_indicator,"Ad exposure indicator. 1 means the user was exposed to an ad, 0 means not exposed.",Used for exposure diagnostics. Main A/B testing will use treatment assignment.

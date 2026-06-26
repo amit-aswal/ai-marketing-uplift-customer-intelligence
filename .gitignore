@@ -17,10 +17,10 @@ data/processed/*
 !data/interim/.gitkeep
 !data/processed/.gitkeep
 
-# Allow small sample data for GitHub
-!data/samples/
+# Allow small sample CSV files for GitHub
+data/samples/*
 !data/samples/.gitkeep
-data/samples/*.parquet
+!data/samples/*.csv
 
 # Reports
 reports/*.pdf
