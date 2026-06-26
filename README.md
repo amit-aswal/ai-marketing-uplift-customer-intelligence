@@ -27,9 +27,25 @@ It is selected because it is based on advertising incrementality tests and conta
 
 ## AI/NLP Extension Dataset
 
-The AI/NLP extension uses Amazon Reviews 2023.
+The AI/NLP extension will use Amazon Reviews 2023 later.
 
-It is selected because it contains large-scale review text, ratings, helpfulness votes, and product metadata. This will be used later for sentiment analysis, review intelligence, and deep learning text classification.
+It will be used separately for sentiment analysis, review intelligence, customer pain point extraction, and deep learning text classification.
+
+## Tech Stack
+
+- Python
+- Pandas
+- NumPy
+- Hugging Face Datasets
+- PyArrow
+- Parquet
+- DuckDB
+- SQL
+- Scikit-learn
+- Statsmodels
+- Power BI
+- Streamlit
+- GitHub
 
 ## Skills Covered
 
@@ -49,6 +65,24 @@ It is selected because it contains large-scale review text, ratings, helpfulness
 - Streamlit
 - GitHub Documentation
 
+## Project Phases
+
+| Phase | Status | Description |
+|---|---|---|
+| Phase 1 | Completed | Environment setup and project structure |
+| Phase 2 | Completed | Criteo dataset audit and balanced sample validation |
+| Phase 3 | Completed | ETL and clean analytical layer using Parquet and DuckDB |
+| Phase 4 | Next | SQL EDA and campaign KPI analysis |
+| Phase 5 | Upcoming | A/B testing and statistical validation |
+| Phase 6 | Upcoming | Machine learning conversion prediction |
+| Phase 7 | Upcoming | Uplift modeling and targeting recommendation |
+| Phase 8 | Upcoming | Power BI and Streamlit dashboard |
+| Phase 9 | Upcoming | AI/NLP extension using Amazon Reviews 2023 |
+
 ## Current Status
 
-Phase 1: Environment setup and documentation.
+Phase 3 is complete.
+
+A clean analytical layer has been created using a natural random sample from the Criteo Uplift Dataset.
+
+The processed dataset is stored locally as Parquet and DuckDB. Small sample files and documentation are available in GitHub.
