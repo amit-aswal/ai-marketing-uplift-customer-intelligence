@@ -44,6 +44,7 @@ It will be used separately for sentiment analysis, review intelligence, customer
 - Scipy
 - Statsmodels
 - Scikit-learn
+- Joblib
 - Power BI
 - Streamlit
 - GitHub
@@ -59,8 +60,9 @@ It will be used separately for sentiment analysis, review intelligence, customer
 - A/B Testing
 - Hypothesis Testing
 - Feature Engineering
-- Uplift Modeling
 - Machine Learning
+- Class Imbalance Handling
+- Uplift Modeling
 - AI-generated Insights
 - Automation
 - Power BI
@@ -78,8 +80,8 @@ It will be used separately for sentiment analysis, review intelligence, customer
 | Phase 5 | Completed | A/B testing and statistical validation |
 | Phase 5B | Completed | Duplicate-policy correction and revalidation |
 | Phase 6 | Completed | Feature engineering for ML and uplift modeling |
-| Phase 7 | Next | Machine learning conversion prediction |
-| Phase 8 | Upcoming | Uplift modeling and targeting recommendation |
+| Phase 7 | Completed | Machine learning conversion prediction |
+| Phase 8 | Next | Uplift modeling and targeting recommendation |
 | Phase 9 | Upcoming | Customer uplift segmentation |
 | Phase 10 | Upcoming | Budget optimization |
 | Phase 11 | Upcoming | AI insight generator |
@@ -91,20 +93,19 @@ It will be used separately for sentiment analysis, review intelligence, customer
 
 ## Current Status
 
-Phase 6 is complete.
+Phase 7 is complete.
 
-Model-ready datasets have been created for machine learning and uplift modeling.
+Machine learning models were trained to predict conversion probability.
 
-| Item | Result |
-|---|---:|
-| Full modeling rows | 500,000 |
-| Train rows | 400,000 |
-| Test rows | 100,000 |
-| Train conversion rate | 0.0029325 |
-| Test conversion rate | 0.00293 |
-| Train treatment share | 85.0365% |
-| Test treatment share | 85.0370% |
+Best model:
 
-The split preserves treatment/control distribution and rare conversion cases.
+| Model | ROC-AUC | PR-AUC | Top 5% Conversion Rate | Top 5% Lift |
+|---|---:|---:|---:|---:|
+| Logistic Regression | 0.957009 | 0.196195 | 0.0462 | 15.7679x |
+| HistGradientBoostingClassifier | 0.953442 | 0.186001 | 0.0454 | 15.4949x |
 
-Next phase: machine learning conversion prediction.
+The average test conversion rate is 0.293%.
+
+The best model identifies the top 5% users with a 4.62% conversion rate, which is around 15.77x better than random targeting.
+
+Next phase: uplift modeling and targeting recommendation.

@@ -16,3 +16,4 @@ streamlit
 tqdm
 rapidfuzz
 tabulate
+joblib

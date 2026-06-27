@@ -1,0 +1,2 @@
+model_name,note
+HistGradientBoostingClassifier,This sklearn model does not expose simple feature_importances_. Permutation importance can be added in a later model explainability phase.
