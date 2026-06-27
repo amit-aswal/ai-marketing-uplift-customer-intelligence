@@ -1,0 +1,5 @@
+metric,treatment,group_name,users,successes,rate
+conversion,0,Control group,74705,146.0,0.0019543537915802157
+conversion,1,Treatment group,422259,1320.0,0.003126043494632441
+visit,0,Control group,74705,2749.0,0.03679807241817817
+visit,1,Treatment group,422259,20689.0,0.0489959953488262

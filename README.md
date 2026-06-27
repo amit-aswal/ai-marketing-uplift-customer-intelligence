@@ -41,8 +41,9 @@ It will be used separately for sentiment analysis, review intelligence, customer
 - Parquet
 - DuckDB
 - SQL
-- Scikit-learn
+- Scipy
 - Statsmodels
+- Scikit-learn
 - Power BI
 - Streamlit
 - GitHub
@@ -73,23 +74,28 @@ It will be used separately for sentiment analysis, review intelligence, customer
 | Phase 2 | Completed | Criteo dataset audit and balanced sample validation |
 | Phase 3 | Completed | ETL and clean analytical layer using Parquet and DuckDB |
 | Phase 4 | Completed | SQL EDA and campaign KPI analysis |
-| Phase 5 | Next | A/B testing and statistical validation |
-| Phase 6 | Upcoming | Machine learning conversion prediction |
-| Phase 7 | Upcoming | Uplift modeling and targeting recommendation |
-| Phase 8 | Upcoming | Power BI and Streamlit dashboard |
-| Phase 9 | Upcoming | AI/NLP extension using Amazon Reviews 2023 |
+| Phase 5 | Completed | A/B testing and statistical validation |
+| Phase 6 | Next | Feature engineering for ML and uplift modeling |
+| Phase 7 | Upcoming | Machine learning conversion prediction |
+| Phase 8 | Upcoming | Uplift modeling and targeting recommendation |
+| Phase 9 | Upcoming | Customer uplift segmentation |
+| Phase 10 | Upcoming | Budget optimization |
+| Phase 11 | Upcoming | AI insight generator |
+| Phase 12 | Upcoming | Power BI dataset layer |
+| Phase 13 | Upcoming | Streamlit app |
+| Phase 14 | Upcoming | Automation live |
+| Phase 15 | Upcoming | Amazon Reviews AI/NLP extension |
+| Phase 16 | Upcoming | Final GitHub, screenshots, and resume polish |
 
 ## Current Status
 
-Phase 4 is complete.
+Phase 5 is complete.
 
-A SQL-based campaign KPI layer has been created using DuckDB.
+A/B testing confirms statistically significant positive lift for both conversion and visit.
 
-Key EDA results from the current analytical sample:
+| Metric | Control Rate | Treatment Rate | Absolute Lift | Relative Lift | Incremental Events per 100K Users | Significant |
+|---|---:|---:|---:|---:|---:|---|
+| Conversion | 0.00195435 | 0.00312604 | 0.00117169 | 59.9528% | 117.17 | Yes |
+| Visit | 0.03679807 | 0.04899600 | 0.01219792 | 33.1483% | 1219.79 | Yes |
 
-| Metric | Control Rate | Treatment Rate | Absolute Lift | Relative Lift |
-|---|---:|---:|---:|---:|
-| Conversion | 0.001954 | 0.003126 | 0.001172 | 59.9528% |
-| Visit | 0.036798 | 0.048996 | 0.012198 | 33.1483% |
-
-These are EDA results only. Statistical validation will be performed in Phase 5.
+Next phase: feature engineering for machine learning and uplift modeling.
