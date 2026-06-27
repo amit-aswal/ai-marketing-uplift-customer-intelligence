@@ -1,3 +1,3 @@
 metric,control_users,treatment_users,control_rate,treatment_rate,absolute_lift,relative_lift_percent,incremental_events_per_100k_users,business_meaning
-conversion,74705,422259,0.001954,0.003126,0.001172,59.9528,117.17,Measures whether treatment users converted more than control users.
-visit,74705,422259,0.036798,0.048996,0.012198,33.1483,1219.79,Measures whether treatment users visited more than control users.
+conversion,74817,425183,0.001951,0.003105,0.001153,59.0909,115.31,Measures whether treatment users converted more than control users.
+visit,74817,425183,0.036743,0.048659,0.011916,32.4308,1191.61,Measures whether treatment users visited more than control users.

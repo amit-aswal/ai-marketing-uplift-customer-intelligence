@@ -99,7 +99,7 @@ def clean_criteo_data(df: pd.DataFrame) -> pd.DataFrame:
     2. Convert f0 to f11 into float32.
     3. Convert treatment, conversion, visit, exposure into int8.
     4. Remove rows with missing required values.
-    5. Remove duplicate rows.
+    5. Audit duplicate-looking rows without removing them.
     6. Add row_id for tracking.
     """
     print("Starting data cleaning...")
@@ -120,17 +120,16 @@ def clean_criteo_data(df: pd.DataFrame) -> pd.DataFrame:
     for column in BINARY_COLUMNS:
         cleaned[column] = cleaned[column].astype("int8")
 
-    rows_before_dedup = len(cleaned)
-    cleaned = cleaned.drop_duplicates()
-    rows_after_dedup = len(cleaned)
-    duplicate_rows_removed = rows_before_dedup - rows_after_dedup
+    duplicate_like_row_count = int(cleaned.duplicated().sum())
+    duplicate_like_row_rate = duplicate_like_row_count / len(cleaned) if len(cleaned) > 0 else 0
 
     cleaned.insert(0, "row_id", range(1, len(cleaned) + 1))
 
     print(f"Rows before missing-value drop: {rows_before_missing_drop}")
     print(f"Rows after missing-value drop: {rows_after_missing_drop}")
     print(f"Rows dropped due to missing values: {missing_rows_dropped}")
-    print(f"Duplicate rows removed: {duplicate_rows_removed}")
+    print(f"Duplicate-like rows found but kept: {duplicate_like_row_count}")
+    print(f"Duplicate-like row rate: {duplicate_like_row_rate:.6f}")
     print(f"Final cleaned rows: {len(cleaned)}")
 
     return cleaned
@@ -220,6 +219,46 @@ def create_quality_report(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(records)
 
 
+def create_duplicate_policy_report(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Create duplicate policy report.
+
+    Important:
+    - The Criteo dataset does not provide a visible unique user ID.
+    - Exact duplicate-looking rows may still represent different users.
+    - Therefore, duplicate-looking rows are audited but not removed.
+    """
+    analysis_columns = [column for column in df.columns if column != "row_id"]
+    duplicate_like_count = int(df.duplicated(subset=analysis_columns).sum())
+    total_rows = int(len(df))
+    duplicate_like_rate = duplicate_like_count / total_rows if total_rows > 0 else 0
+
+    return pd.DataFrame(
+        [
+            {
+                "policy_item": "duplicate_handling",
+                "value": "duplicate-looking rows audited but kept",
+                "reason": "No visible unique user ID exists in the dataset. Exact duplicate-looking rows may represent different users.",
+            },
+            {
+                "policy_item": "total_rows_checked",
+                "value": total_rows,
+                "reason": "Rows checked after missing-value cleaning.",
+            },
+            {
+                "policy_item": "duplicate_like_rows",
+                "value": duplicate_like_count,
+                "reason": "Rows that look identical across feature and outcome columns.",
+            },
+            {
+                "policy_item": "duplicate_like_row_rate",
+                "value": round(float(duplicate_like_rate), 6),
+                "reason": "Share of duplicate-looking rows in the cleaned analytical sample.",
+            },
+        ]
+    )
+
+
 def create_ab_readiness_summary(df: pd.DataFrame) -> pd.DataFrame:
     """
     Create treatment/control readiness summary.
@@ -275,6 +314,7 @@ def save_outputs(cleaned_df: pd.DataFrame) -> Dict[str, Path]:
     parquet_path = PROCESSED_DIR / "criteo_analytical_sample.parquet"
     preview_path = SAMPLE_DIR / "criteo_etl_preview_100.csv"
     quality_report_path = PROCESSED_DIR / "criteo_etl_quality_report.csv"
+    duplicate_policy_path = PROCESSED_DIR / "criteo_duplicate_policy_report.csv"
     binary_validation_path = PROCESSED_DIR / "criteo_binary_validation_report.csv"
     ab_readiness_path = PROCESSED_DIR / "criteo_ab_readiness_summary.csv"
     duckdb_path = PROCESSED_DIR / "criteo_marketing.duckdb"
@@ -284,6 +324,9 @@ def save_outputs(cleaned_df: pd.DataFrame) -> Dict[str, Path]:
 
     quality_report = create_quality_report(cleaned_df)
     quality_report.to_csv(quality_report_path, index=False)
+
+    duplicate_policy = create_duplicate_policy_report(cleaned_df)
+    duplicate_policy.to_csv(duplicate_policy_path, index=False)
 
     binary_validation = validate_binary_columns(cleaned_df)
     binary_validation.to_csv(binary_validation_path, index=False)
@@ -336,6 +379,7 @@ def save_outputs(cleaned_df: pd.DataFrame) -> Dict[str, Path]:
         "parquet_path": parquet_path,
         "preview_path": preview_path,
         "quality_report_path": quality_report_path,
+        "duplicate_policy_path": duplicate_policy_path,
         "binary_validation_path": binary_validation_path,
         "ab_readiness_path": ab_readiness_path,
         "duckdb_path": duckdb_path,

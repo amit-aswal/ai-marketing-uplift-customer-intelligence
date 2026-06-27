@@ -17,17 +17,17 @@ The tests are performed on the cleaned DuckDB analytical table created in Phase 
 
 | metric     |   treatment | group_name      |   users |   successes |       rate |
 |:-----------|------------:|:----------------|--------:|------------:|-----------:|
-| conversion |           0 | Control group   |   74705 |         146 | 0.00195435 |
-| conversion |           1 | Treatment group |  422259 |        1320 | 0.00312604 |
-| visit      |           0 | Control group   |   74705 |        2749 | 0.0367981  |
-| visit      |           1 | Treatment group |  422259 |       20689 | 0.048996   |
+| conversion |           0 | Control group   |   74817 |         146 | 0.00195143 |
+| conversion |           1 | Treatment group |  425183 |        1320 | 0.00310455 |
+| visit      |           0 | Control group   |   74817 |        2749 | 0.036743   |
+| visit      |           1 | Treatment group |  425183 |       20689 | 0.048659   |
 
 ## A/B Test Results
 
 | metric     |   control_rate |   treatment_rate |   absolute_lift |   relative_lift_percent |     p_value | is_statistically_significant   |   incremental_events_per_100k_users |   estimated_incremental_events_in_treatment_group |
 |:-----------|---------------:|-----------------:|----------------:|------------------------:|------------:|:-------------------------------|------------------------------------:|--------------------------------------------------:|
-| conversion |     0.00195435 |       0.00312604 |      0.00117169 |                 59.9528 | 5.23424e-08 | True                           |                              117.17 |                                            494.76 |
-| visit      |     0.0367981  |       0.048996   |      0.0121979  |                 33.1483 | 1.26419e-47 | True                           |                             1219.79 |                                           5150.68 |
+| conversion |     0.00195143 |       0.00310455 |      0.00115312 |                 59.0909 | 7.47427e-08 | True                           |                              115.31 |                                            490.29 |
+| visit      |     0.036743   |       0.0486591  |      0.0119161  |                 32.4308 | 6.92969e-46 | True                           |                             1191.61 |                                           5066.51 |
 
 ## Business Conclusions
 

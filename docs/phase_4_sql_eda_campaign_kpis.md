@@ -39,11 +39,11 @@ This table was created in Phase 3 from the cleaned Parquet analytical sample.
 
 | Metric | Value |
 |---|---:|
-| Rows in DuckDB table | 496,964 |
-| Unique row IDs | 496,964 |
+| Rows in DuckDB table | 500,000 |
+| Unique row IDs | 500,000 |
 | Duplicate row IDs | 0 |
 | Minimum row ID | 1 |
-| Maximum row ID | 496,964 |
+| Maximum row ID | 500,000 |
 
 ## SQL Queries Created
 
@@ -72,10 +72,10 @@ data/processed/eda
 
 | Metric | Value |
 |---|---:|
-| Total rows | 496,964 |
-| Unique row IDs | 496,964 |
+| Total rows | 500,000 |
+| Unique row IDs | 500,000 |
 | Minimum row ID | 1 |
-| Maximum row ID | 496,964 |
+| Maximum row ID | 500,000 |
 | Duplicate row ID count | 0 |
 
 This means the DuckDB table is clean for SQL analysis.
@@ -84,8 +84,8 @@ This means the DuckDB table is clean for SQL analysis.
 
 | Group | Rows | Share |
 |---|---:|---:|
-| Control group | 74,705 | 15.0323% |
-| Treatment group | 422,259 | 84.9677% |
+| Control group | 74,817 | 14.9634% |
+| Treatment group | 425,183 | 85.0366% |
 
 The treatment group is much larger than the control group. This is expected in the Criteo Uplift dataset because the dataset is based on advertising incrementality experiments where most users are in the treatment group.
 
@@ -93,8 +93,8 @@ The treatment group is much larger than the control group. This is expected in t
 
 | Metric | Control Rate | Treatment Rate | Absolute Lift | Relative Lift | Incremental Events per 100K Users |
 |---|---:|---:|---:|---:|---:|
-| Conversion | 0.001954 | 0.003126 | 0.001172 | 59.9528% | 117.17 |
-| Visit | 0.036798 | 0.048996 | 0.012198 | 33.1483% | 1219.79 |
+| Conversion | 0.001954 | 0.003126 | 0.001172 | 59.0909% | 115.31 |
+| Visit | 0.036798 | 0.048996 | 0.012198 | 32.4308% | 1191.61 |
 
 ## Business Meaning of Conversion KPI
 
@@ -208,3 +208,23 @@ It will answer:
 - What is the confidence interval?
 - What is the p-value?
 - How should the business interpret the result?
+
+
+## Correction Note
+
+After duplicate-policy correction, Phase 4 SQL EDA was rerun.
+
+Updated table health check:
+
+| Metric | Value |
+|---|---:|
+| Total rows | 500,000 |
+| Unique row IDs | 500,000 |
+| Duplicate row ID count | 0 |
+
+Updated campaign KPI summary:
+
+| Metric | Absolute Lift | Incremental Events per 100K Users |
+|---|---:|---:|
+| Conversion | 0.00115312 | 115.31 |
+| Visit | 0.01191606 | 1191.61 |

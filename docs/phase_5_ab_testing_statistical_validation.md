@@ -78,23 +78,23 @@ The campaign created a measurable difference.
 
 | Metric | Group | Users | Successes | Rate |
 |---|---|---:|---:|---:|
-| Conversion | Control | 74,705 | 146 | 0.00195435 |
-| Conversion | Treatment | 422,259 | 1,320 | 0.00312604 |
-| Visit | Control | 74,705 | 2,749 | 0.03679807 |
-| Visit | Treatment | 422,259 | 20,689 | 0.04899600 |
+| Conversion | Control | 74,817 | 146 | 0.00195143 |
+| Conversion | Treatment | 425,183 | 1,320 | 0.00310455 |
+| Visit | Control | 74,817 | 2,749 | 0.03674299 |
+| Visit | Treatment | 425,183 | 20,689 | 0.04865905 |
 
 ## A/B Test Results
 
 | Metric | Control Rate | Treatment Rate | Absolute Lift | Relative Lift | Incremental Events per 100K Users | Statistically Significant |
 |---|---:|---:|---:|---:|---:|---|
-| Conversion | 0.00195435 | 0.00312604 | 0.00117169 | 59.9528% | 117.17 | Yes |
-| Visit | 0.03679807 | 0.04899600 | 0.01219792 | 33.1483% | 1219.79 | Yes |
+| Conversion | 0.00195143 | 0.00310455 | 0.00115312 | 59.0909% | 115.31 | Yes |
+| Visit | 0.03674299 | 0.04865905 | 0.01191606 | 32.4308% | 1191.61 | Yes |
 
 ## Conversion Result Interpretation
 
 The treatment group has a higher conversion rate than the control group.
 
-The absolute lift is 0.00117169.
+The absolute lift is 0.00115312.
 
 This means that for every 100,000 users, the treatment group produces about 117 additional conversions compared with the control group.
 
@@ -104,7 +104,7 @@ The result is statistically significant at the 95% confidence level.
 
 The treatment group has a higher visit rate than the control group.
 
-The absolute lift is 0.01219792.
+The absolute lift is 0.01191606.
 
 This means that for every 100,000 users, the treatment group produces about 1,220 additional visits compared with the control group.
 
@@ -158,3 +158,19 @@ It will prepare model-ready datasets for:
 - uplift modeling
 - customer segmentation
 - budget optimization
+
+
+## Correction Note
+
+After duplicate-policy correction, Phase 5 A/B testing was rerun.
+
+Final corrected statistical result:
+
+| Metric | p-value | Statistically Significant |
+|---|---:|---|
+| Conversion | 7.474266148054803e-08 | Yes |
+| Visit | 6.929690157700891e-46 | Yes |
+
+The campaign conclusion remains the same after correction.
+
+The treatment group shows statistically significant positive lift for both conversion and visit.

@@ -75,6 +75,7 @@ It will be used separately for sentiment analysis, review intelligence, customer
 | Phase 3 | Completed | ETL and clean analytical layer using Parquet and DuckDB |
 | Phase 4 | Completed | SQL EDA and campaign KPI analysis |
 | Phase 5 | Completed | A/B testing and statistical validation |
+| Phase 5B | Completed | Duplicate-policy correction and revalidation |
 | Phase 6 | Next | Feature engineering for ML and uplift modeling |
 | Phase 7 | Upcoming | Machine learning conversion prediction |
 | Phase 8 | Upcoming | Uplift modeling and targeting recommendation |
@@ -89,13 +90,24 @@ It will be used separately for sentiment analysis, review intelligence, customer
 
 ## Current Status
 
-Phase 5 is complete.
+Phase 5B is complete.
 
-A/B testing confirms statistically significant positive lift for both conversion and visit.
+The ETL duplicate policy was corrected. Duplicate-looking rows are audited but kept because the dataset does not provide a visible unique user ID.
+
+Final corrected analytical sample:
+
+| Metric | Value |
+|---|---:|
+| Rows | 500,000 |
+| Control users | 74,817 |
+| Treatment users | 425,183 |
+| Duplicate-like rows audited | 3,036 |
+
+Final corrected A/B testing result:
 
 | Metric | Control Rate | Treatment Rate | Absolute Lift | Relative Lift | Incremental Events per 100K Users | Significant |
 |---|---:|---:|---:|---:|---:|---|
-| Conversion | 0.00195435 | 0.00312604 | 0.00117169 | 59.9528% | 117.17 | Yes |
-| Visit | 0.03679807 | 0.04899600 | 0.01219792 | 33.1483% | 1219.79 | Yes |
+| Conversion | 0.00195143 | 0.00310455 | 0.00115312 | 59.0909% | 115.31 | Yes |
+| Visit | 0.03674299 | 0.04865905 | 0.01191606 | 32.4308% | 1191.61 | Yes |
 
 Next phase: feature engineering for machine learning and uplift modeling.

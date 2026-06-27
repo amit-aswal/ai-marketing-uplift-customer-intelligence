@@ -137,9 +137,9 @@ The cleaning script performs these steps:
 | Metric | Value |
 |---|---:|
 | Natural sample rows requested | 500,000 |
-| Final cleaned rows | 496,964 |
+| Final cleaned rows | 500,000 |
 | Columns after cleaning | 17 |
-| DuckDB table rows | 496,964 |
+| DuckDB table rows | 500,000 |
 
 The final cleaned dataset has 17 columns because one new column was added:
 
@@ -151,8 +151,8 @@ The final cleaned dataset has 17 columns because one new column was added:
 
 | Group | Rows | Conversion Rate | Visit Rate | Exposure Rate |
 |---|---:|---:|---:|---:|
-| Control group | 74,705 | 0.001954 | 0.036798 | 0.000000 |
-| Treatment group | 422,259 | 0.003126 | 0.048996 | 0.036336 |
+| Control group | 74,817 | 0.001954 | 0.036798 | 0.000000 |
+| Treatment group | 425,183 | 0.003126 | 0.048996 | 0.036336 |
 
 ## Binary Column Validation
 
@@ -227,3 +227,22 @@ Phase 4 will answer:
 - What are the basic campaign-level KPIs?
 - What do feature distributions look like?
 - Which SQL outputs should go into Power BI?
+
+
+## Duplicate Policy Correction
+
+After reviewing the ETL logic, duplicate-looking rows are now audited but kept.
+
+Reason:
+
+The Criteo dataset does not provide a visible unique user ID. Because of this, exact duplicate-looking rows may still represent different users.
+
+Updated duplicate audit:
+
+| Metric | Value |
+|---|---:|
+| Duplicate-like rows | 3,036 |
+| Duplicate-like row rate | 0.006072 |
+| Policy | Audited but kept |
+
+This improves experiment reliability because valid observations are not removed without a confirmed unique identifier.
