@@ -1,0 +1,9 @@
+split,target,target_value,row_count,row_share_percent
+train,conversion,0,398827,99.70675
+train,conversion,1,1173,0.29325
+train,visit,0,381196,95.299
+train,visit,1,18804,4.701
+test,conversion,0,99707,99.707
+test,conversion,1,293,0.293
+test,visit,0,95366,95.366
+test,visit,1,4634,4.634

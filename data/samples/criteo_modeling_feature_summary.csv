@@ -1,0 +1,13 @@
+feature_name,dtype,missing_count_train,missing_rate_train,min_train,max_train,mean_train,std_train,business_note
+f0,float32,0,0.0,12.616364,26.74523,19.628929,5.375828,Anonymized numeric feature used as ML input.
+f1,float32,0,0.0,10.059654,14.639405,10.070058,0.105002,Anonymized numeric feature used as ML input.
+f2,float32,0,0.0,8.214383,9.051962,8.446593,0.299447,Anonymized numeric feature used as ML input.
+f3,float32,0,0.0,-6.554029,4.679882,4.178673,1.335592,Anonymized numeric feature used as ML input.
+f4,float32,0,0.0,10.280525,19.11726,10.338702,0.344786,Anonymized numeric feature used as ML input.
+f5,float32,0,0.0,-6.264242,4.115453,4.028156,0.431257,Anonymized numeric feature used as ML input.
+f6,float32,0,0.0,-31.429783,0.294443,-4.157335,4.577608,Anonymized numeric feature used as ML input.
+f7,float32,0,0.0,4.833815,11.998314,5.103203,1.208427,Anonymized numeric feature used as ML input.
+f8,float32,0,0.0,3.644681,3.971858,3.933543,0.056705,Anonymized numeric feature used as ML input.
+f9,float32,0,0.0,13.190056,67.718376,16.027887,7.027246,Anonymized numeric feature used as ML input.
+f10,float32,0,0.0,5.300375,6.473901,5.333089,0.167501,Anonymized numeric feature used as ML input.
+f11,float32,0,0.0,-1.254067,-0.168679,-0.170989,0.023189,Anonymized numeric feature used as ML input.

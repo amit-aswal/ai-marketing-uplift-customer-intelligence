@@ -58,6 +58,7 @@ It will be used separately for sentiment analysis, review intelligence, customer
 - Exploratory Data Analysis
 - A/B Testing
 - Hypothesis Testing
+- Feature Engineering
 - Uplift Modeling
 - Machine Learning
 - AI-generated Insights
@@ -75,8 +76,9 @@ It will be used separately for sentiment analysis, review intelligence, customer
 | Phase 3 | Completed | ETL and clean analytical layer using Parquet and DuckDB |
 | Phase 4 | Completed | SQL EDA and campaign KPI analysis |
 | Phase 5 | Completed | A/B testing and statistical validation |
-| Phase 6 | Next | Feature engineering for ML and uplift modeling |
-| Phase 7 | Upcoming | Machine learning conversion prediction |
+| Phase 5B | Completed | Duplicate-policy correction and revalidation |
+| Phase 6 | Completed | Feature engineering for ML and uplift modeling |
+| Phase 7 | Next | Machine learning conversion prediction |
 | Phase 8 | Upcoming | Uplift modeling and targeting recommendation |
 | Phase 9 | Upcoming | Customer uplift segmentation |
 | Phase 10 | Upcoming | Budget optimization |
@@ -89,13 +91,20 @@ It will be used separately for sentiment analysis, review intelligence, customer
 
 ## Current Status
 
-Phase 5 is complete.
+Phase 6 is complete.
 
-A/B testing confirms statistically significant positive lift for both conversion and visit.
+Model-ready datasets have been created for machine learning and uplift modeling.
 
-| Metric | Control Rate | Treatment Rate | Absolute Lift | Relative Lift | Incremental Events per 100K Users | Significant |
-|---|---:|---:|---:|---:|---:|---|
-| Conversion | 0.00195435 | 0.00312604 | 0.00117169 | 59.9528% | 117.17 | Yes |
-| Visit | 0.03679807 | 0.04899600 | 0.01219792 | 33.1483% | 1219.79 | Yes |
+| Item | Result |
+|---|---:|
+| Full modeling rows | 500,000 |
+| Train rows | 400,000 |
+| Test rows | 100,000 |
+| Train conversion rate | 0.0029325 |
+| Test conversion rate | 0.00293 |
+| Train treatment share | 85.0365% |
+| Test treatment share | 85.0370% |
 
-Next phase: feature engineering for machine learning and uplift modeling.
+The split preserves treatment/control distribution and rare conversion cases.
+
+Next phase: machine learning conversion prediction.
